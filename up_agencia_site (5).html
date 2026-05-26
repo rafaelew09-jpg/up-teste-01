@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP Agência — Marketing Digital que Domina Atenção</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #57999B;
+      --teal-light: #83CED1;
+      --teal-glow: rgba(87,153,155,0.25);
+      --white: #F2F2F2;
+      --mid: #606060;
+      --dark: #0F0F0F;
+      --bg: #080909;
+      --glass: rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.09);
+      --line: rgba(131,206,209,0.20);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── CUSTOM CURSOR ─── */
+    .cursor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: exclusion;
+    }
+
+    /* ─── NOISE GRAIN ─── */
+    .grain {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 220px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 5vw;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(8,9,9,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 16px 5vw;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800; font-size: 22px;
+      letter-spacing: -0.04em; text-decoration: none; color: var(--white);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(242,242,242,0.65); text-decoration: none;
+      font-size: 14px; font-weight: 500; letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--teal);
+      color: var(--teal-light);
+      padding: 11px 22px; border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.25s ease;
+      text-decoration: none;
+    }
+    .nav-cta:hover {
+      background: var(--teal); color: #041010;
+      box-shadow: 0 0 28px rgba(87,153,155,0.45);
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 5vw 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 20%, rgba(87,153,155,0.18), transparent),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(87,153,155,0.10), transparent),
+        linear-gradient(180deg, #080909 0%, #0c1212 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, black, transparent 75%);
+    }
+
+    /* animated orbs */
+    .orb {
+      position: absolute; border-radius: 50%;
+      pointer-events: none; z-index: 0;
+      filter: blur(60px);
+    }
+    .orb-1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(87,153,155,0.22), transparent 70%);
+      top: -100px; right: -100px;
+      animation: float1 10s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(131,206,209,0.14), transparent 70%);
+      bottom: 100px; left: 5%;
+      animation: float2 14s ease-in-out infinite;
+    }
+    @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,25px)} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-30px)} }
+
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--teal-light);
+      background: rgba(87,153,155,0.08);
+      margin-bottom: 28px;
+      opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-badge::before {
+      content: ""; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--teal-light);
+      box-shadow: 0 0 8px var(--teal-light);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero-h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      line-height: 0.93;
+      letter-spacing: -0.055em;
+      opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-h1 em {
+      font-style: normal;
+      color: transparent;
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      -webkit-background-clip: text; background-clip: text;
+      filter: drop-shadow(0 0 28px rgba(131,206,209,0.35));
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      margin-top: 24px;
+      font-size: 18px; line-height: 1.55;
+      color: rgba(242,242,242,0.55);
+      font-weight: 300;
+      opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 16px;
+      margin-top: 40px;
+      opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--teal);
+      color: #041010;
+      padding: 16px 32px; border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px; font-weight: 700;
+      letter-spacing: 0.02em; text-decoration: none;
+      transition: all 0.25s ease; border: none; cursor: pointer;
+      box-shadow: 0 0 0 rgba(87,153,155,0);
+    }
+    .btn-primary:hover {
+      background: var(--teal-light);
+      box-shadow: 0 0 40px rgba(87,153,155,0.5), 0 8px 30px rgba(0,0,0,0.3);
+      transform: translateY(-2px);
+    }
+    .btn-primary svg { transition: transform 0.25s; }
+    .btn-primary:hover svg { transform: translate(3px,-3px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; border: none;
+      color: rgba(242,242,242,0.55);
+      font-size: 14px; cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-ghost:hover { color: var(--white); }
+
+    .hero-stats {
+      display: flex; align-items: center; gap: 40px;
+      margin-top: 64px; padding-top: 40px;
+      border-top: 1px solid var(--glass-border);
+      opacity: 0; animation: fadeUp 0.8s 1s forwards;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.4rem; font-weight: 800;
+      letter-spacing: -0.06em;
+      color: var(--white);
+    }
+    .stat-num span { color: var(--teal-light); }
+    .stat-label {
+      font-size: 13px; color: rgba(242,242,242,0.45);
+      font-weight: 400; margin-top: 2px;
+    }
+    .stat-divider {
+      width: 1px; height: 48px;
+      background: var(--glass-border);
+    }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(242,242,242,0.3);
+      animation: fadeUp 1s 1.2s forwards; opacity: 0;
+    }
+    .scroll-hint-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(180deg, transparent, var(--teal));
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine { 0%{height:0;opacity:0} 50%{height:48px;opacity:1} 100%{height:48px;opacity:0} }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(24px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      padding: 20px 0;
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      overflow: hidden;
+      position: relative; z-index: 1;
+      background: rgba(255,255,255,0.015);
+    }
+    .ticker-track {
+      display: flex; gap: 0;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 0 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(242,242,242,0.3);
+    }
+    .ticker-item .dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--teal); flex-shrink: 0;
+    }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ─── SECTION COMMONS ─── */
+    section { position: relative; padding: 120px 5vw; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal-light);
+      margin-bottom: 18px;
+    }
+    .section-label::before {
+      content: ""; width: 28px; height: 1.5px;
+      background: var(--teal); display: block;
+    }
+    .section-h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 800; letter-spacing: -0.055em; line-height: 1.0;
+    }
+    .section-h2 em { font-style: normal; color: var(--teal-light); }
+
+    /* ─── SERVICES ─── */
+    #servicos { background: var(--dark); }
+    #servicos::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 50% at 0% 50%, rgba(87,153,155,0.09), transparent),
+        radial-gradient(ellipse 45% 45% at 100% 50%, rgba(87,153,155,0.07), transparent);
+      pointer-events: none;
+    }
+
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 60px;
+      position: relative; z-index: 1;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      position: relative; z-index: 1;
+    }
+    .service-card {
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 36px 30px;
+      background: var(--glass);
+      position: relative; overflow: hidden;
+      transition: all 0.35s ease;
+      cursor: default;
+    }
+    .service-card::before {
+      content: ""; position: absolute;
+      inset: 0; border-radius: 24px;
+      opacity: 0; transition: opacity 0.35s;
+      background: radial-gradient(circle at 50% 0%, rgba(87,153,155,0.12), transparent 60%);
+    }
+    .service-card:hover { border-color: rgba(131,206,209,0.3); transform: translateY(-6px); }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover .service-icon { box-shadow: 0 0 32px rgba(87,153,155,0.45); }
+
+    .service-card.featured {
+      background: linear-gradient(135deg, rgba(87,153,155,0.18), rgba(87,153,155,0.05));
+      border-color: rgba(131,206,209,0.28);
+      grid-row: span 2;
+    }
+
+    .service-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: rgba(87,153,155,0.15);
+      border: 1px solid rgba(131,206,209,0.2);
+      display: grid; place-items: center;
+      margin-bottom: 22px;
+      transition: box-shadow 0.35s;
+      font-size: 22px;
+    }
+    .service-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; color: var(--teal);
+      margin-bottom: 10px; display: block;
+    }
+    .service-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .service-desc {
+      font-size: 14px; line-height: 1.6;
+      color: rgba(242,242,242,0.5);
+    }
+    .service-tag {
+      display: inline-block;
+      margin-top: 18px; padding: 6px 12px;
+      border-radius: 999px; font-size: 11px;
+      font-weight: 600; letter-spacing: 0.05em;
+      background: rgba(87,153,155,0.12);
+      border: 1px solid rgba(131,206,209,0.18);
+      color: var(--teal-light);
+    }
+
+    /* ─── COMO FUNCIONA ─── */
+    #processo {
+      background: var(--bg);
+    }
+    .process-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      margin-top: 60px;
+    }
+    .process-steps { display: flex; flex-direction: column; gap: 0; }
+    .process-step {
+      display: flex; gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--glass-border);
+      cursor: pointer; transition: all 0.25s;
+      position: relative;
+    }
+    .process-step:first-child { padding-top: 0; }
+    .process-step:last-child { border-bottom: none; }
+    .process-step.active .step-num { color: var(--teal-light); background: rgba(87,153,155,0.15); border-color: var(--teal); }
+    .process-step.active .step-title { color: var(--white); }
+    .process-step:hover .step-title { color: var(--white); }
+    .step-num {
+      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      display: grid; place-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px; font-weight: 800;
+      color: rgba(242,242,242,0.3);
+      transition: all 0.25s;
+    }
+    .step-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      letter-spacing: -0.02em;
+      color: rgba(242,242,242,0.55);
+      margin-bottom: 6px;
+      transition: color 0.25s;
+    }
+    .step-body {
+      font-size: 14px; line-height: 1.6;
+      color: rgba(242,242,242,0.4);
+    }
+
+    .process-visual {
+      position: sticky; top: 100px;
+    }
+    .process-card {
+      border: 1px solid rgba(131,206,209,0.22);
+      border-radius: 28px;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(87,153,155,0.1), rgba(87,153,155,0.03));
+      position: relative; overflow: hidden;
+      min-height: 400px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .process-card::before {
+      content: ""; position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(131,206,209,0.2), transparent 70%);
+      filter: blur(20px);
+    }
+    .process-card-num {
+      position: absolute; top: 36px; right: 36px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 5rem; font-weight: 800;
+      letter-spacing: -0.06em; line-height: 1;
+      color: rgba(87,153,155,0.15);
+    }
+    .process-card-label {
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 10px;
+    }
+    .process-card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.9rem; font-weight: 800;
+      letter-spacing: -0.04em; line-height: 1.05;
+    }
+    .process-card-desc {
+      font-size: 15px; line-height: 1.6;
+      color: rgba(242,242,242,0.5);
+      margin-top: 14px;
+    }
+
+    /* ─── NÚMEROS ─── */
+    #numeros {
+      background: var(--dark);
+      padding: 80px 5vw;
+    }
+    #numeros::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(87,153,155,0.07) 0%, transparent 50%, rgba(87,153,155,0.05) 100%);
+      pointer-events: none;
+    }
+    .numbers-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; border: 1px solid var(--glass-border);
+      border-radius: 24px; overflow: hidden;
+      position: relative; z-index: 1;
+    }
+    .number-item {
+      padding: 48px 36px;
+      background: var(--glass);
+      text-align: center;
+      border-right: 1px solid var(--glass-border);
+      transition: background 0.3s;
+    }
+    .number-item:last-child { border-right: none; }
+    .number-item:hover { background: rgba(87,153,155,0.07); }
+    .number-val {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      font-weight: 800; letter-spacing: -0.06em;
+      color: var(--white); line-height: 1;
+    }
+    .number-val span { color: var(--teal-light); }
+    .number-label {
+      margin-top: 10px; font-size: 13px;
+      color: rgba(242,242,242,0.45);
+    }
+
+    /* ─── CASES / CLIENTES ─── */
+    #cases { background: var(--bg); }
+    .cases-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 48px;
+    }
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .case-card {
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 32px;
+      background: var(--glass);
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .case-card:hover {
+      border-color: rgba(131,206,209,0.25);
+      transform: translateY(-4px);
+      background: rgba(87,153,155,0.07);
+    }
+    .case-tag {
+      font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal); margin-bottom: 14px;
+      display: block;
+    }
+    .case-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      letter-spacing: -0.025em; margin-bottom: 10px;
+    }
+    .case-desc {
+      font-size: 13px; line-height: 1.6;
+      color: rgba(242,242,242,0.45);
+    }
+    .case-result {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 22px; padding-top: 18px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .case-result-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem; font-weight: 800;
+      letter-spacing: -0.05em; color: var(--teal-light);
+    }
+    .case-result-label {
+      font-size: 12px; color: rgba(242,242,242,0.4);
+      line-height: 1.3;
+    }
+
+    /* ─── DEPOIMENTOS ─── */
+    #depoimentos { background: var(--dark); }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 16px; margin-top: 48px;
+    }
+    .testimonial-card {
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 28px;
+      background: var(--glass);
+      transition: all 0.3s;
+    }
+    .testimonial-card:hover { border-color: rgba(131,206,209,0.2); }
+    .t-stars { color: var(--teal-light); font-size: 14px; margin-bottom: 14px; }
+    .t-text {
+      font-size: 14px; line-height: 1.65;
+      color: rgba(242,242,242,0.65);
+      font-style: italic; margin-bottom: 20px;
+    }
+    .t-author { display: flex; align-items: center; gap: 12px; }
+    .t-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), rgba(87,153,155,0.3));
+      display: grid; place-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px; font-weight: 800;
+      color: #041010;
+    }
+    .t-name { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; }
+    .t-role { font-size: 12px; color: rgba(242,242,242,0.4); }
+
+    /* ─── CTA SECTION ─── */
+    #cta {
+      background: var(--bg);
+      padding: 100px 5vw;
+    }
+    .cta-inner {
+      border: 1px solid rgba(131,206,209,0.25);
+      border-radius: 32px;
+      padding: 80px 64px;
+      background: linear-gradient(135deg, rgba(87,153,155,0.13), rgba(87,153,155,0.04), transparent);
+      position: relative; overflow: hidden;
+      text-align: center;
+    }
+    .cta-inner::before {
+      content: ""; position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(87,153,155,0.25), transparent 65%);
+      filter: blur(40px); pointer-events: none;
+    }
+    .cta-inner::after {
+      content: ""; position: absolute;
+      bottom: -80px; right: -80px;
+      width: 350px; height: 350px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(131,206,209,0.15), transparent 70%);
+      filter: blur(30px); pointer-events: none;
+    }
+    .cta-inner > * { position: relative; z-index: 1; }
+    .cta-h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 800; letter-spacing: -0.055em; line-height: 0.95;
+      margin-bottom: 20px;
+    }
+    .cta-h2 em { font-style: normal; color: var(--teal-light); }
+    .cta-p {
+      font-size: 17px; color: rgba(242,242,242,0.5);
+      max-width: 480px; margin: 0 auto 40px;
+      line-height: 1.6; font-weight: 300;
+    }
+    .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #050606;
+      border-top: 1px solid var(--glass-border);
+      padding: 60px 5vw 36px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    .footer-brand p {
+      font-size: 14px; line-height: 1.65;
+      color: rgba(242,242,242,0.4);
+      margin-top: 14px; max-width: 260px;
+    }
+    .footer-col-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      color: rgba(242,242,242,0.35);
+      margin-bottom: 18px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 14px; color: rgba(242,242,242,0.55);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 28px;
+      border-top: 1px solid var(--glass-border);
+      font-size: 12px; color: rgba(242,242,242,0.25);
+    }
+    .footer-bottom a { color: var(--teal); text-decoration: none; }
+
+    /* ─── REVEAL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ─── COUNTER ANIMATION ─── */
+    .count-up { display: inline; }
+
+    /* ─── MOBILE NAV HAMBURGER ─── */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); transition: all 0.3s;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card.featured { grid-row: span 1; }
+      .process-grid { grid-template-columns: 1fr; gap: 48px; }
+      .process-visual { position: static; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      body { cursor: auto; }
+      .cursor { display: none; }
+      nav { padding: 18px 5vw; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 80px 5vw; }
+      .services-grid { grid-template-columns: 1fr; }
+      .cases-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .number-item { border-right: none; border-bottom: 1px solid var(--glass-border); }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .cta-inner { padding: 48px 28px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .services-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .cases-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Grain -->
+  <div class="grain"></div>
+
+  <!-- ─── NAV ─── -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 50 650 650" width="40" height="40" aria-label="UP Agência logo">
+<path fill="#EAEAEA" d="M804.3,438.9c-9.3-19.3-21.2-37.1-35.5-53c-5.6-6.2-11.3-12.7-16.9-19.1l-3.6-4c-0.1-0.1-0.1-0.3,0-0.4L794.4,244c2.7-6.8,1.9-14.5-2.3-20.5c-4.1-6.1-10.9-9.7-18.3-9.7c-1.9,0-3.8,0.3-5.7,0.7l-167,43.7c-7.1,1.7-12.9,6.6-15.8,13.3c-3.2,7.8-1.7,16.8,4,23.1l25.1,28.2c0.1,0.1,0.1,0.4,0,0.5L461.7,459.3L274.5,625.7l-11.2,9.4c-17.3,11.3-26.6,13.2-42.7,16.3c-7.5,1.5-15.1,2.2-22.7,2.3c-20.3,0-40.1-6-57-17.3c-5.1-3.4-9.9-7.1-14.6-11l-1.2-0.9c-5.4-4.3-10.5-9.1-15.1-14.2c-7.6-8.4-14-17.9-19-28.1c-11.8-23.7-15.6-49.5-11.3-79c0.4-2.7,1.3-7.1,1.9-9.4c5.5-18.8,15.5-36,29.2-50.1c6-6.4,12.7-12.5,18.9-18.1c28.1-25,56.6-50.5,84.2-75l28.9-25.7c2-1.8,4-3.5,6.1-5.3c5.4-4.6,10.9-9.4,16-14.6c6.8-6.9,14-13.4,22-20.6l36-32.1l97.6-83.6c1.4-1.2,2.2-2.9,2.2-4.7V68c0-3.4-2.8-6.2-6.3-6.2c-1.6,0-3,0.6-4.2,1.6L321.3,148c-2.9,2.4-5.3,4.4-7.5,6.2l-74.9,66.9l-73.2,65.3l-42.6,38c-18.2,16.2-36.4,32.3-54.5,48.5c-2,1.8-4.1,3.7-6.5,6c-10.5,10-19.9,21.1-28.1,33c-15.8,23.2-26.4,49.7-31.1,77.4c-5.5,29.9-3.6,60.7,5.8,89.6c7.1,22.8,17.3,44.5,30.4,64.6c4,6,8.4,11.8,13.1,17.3c7.9,9.2,16.9,17.4,26.7,24.6c30.4,22.3,66.1,36.3,103.5,40.8c8.6,1,17.3,1.5,26,1.5c18.1,0.1,36.1-2.4,53.4-7.5c18.7-5.6,36.6-13.8,53-24.4l0.4-0.3c8.8-5.6,17.1-11.9,25-18.7c25-22.1,49.8-44.3,74.6-66.5l8.1-7.2c1.2,1.2,2.5,2.5,3.8,4l9.9,11c11.2,12.5,22.8,25.5,34.1,38.4c8.4,9.6,17.7,18.3,27.8,26c36.5,28.9,81.8,44.5,128.4,44.3c6.2,0,12.5-0.2,18.7-0.7c19.9-1.4,39.3-6.9,57.1-16c11.3-5.8,22-12.7,32-20.5c16.7-13.3,35.8-29.5,51.5-49.1c10.4-12.6,18.9-26.7,25-41.8c7.2-19.4,11.2-39.8,11.8-60.4C825.5,504,818.9,469.9,804.3,438.9z"/>
+<path fill="#57999B" d="M617.7,630.7c-19.8,0-39.1-5.9-55.6-16.7c-5.5-3.3-10.5-7.3-14.9-11.9l-5-5.4c-4.5-4.9-9.2-10-13.7-15c-7.7-8.7-15.6-17.5-22.8-25.8l161.3-145.4c1.2,1.3,2.3,2.6,3.5,3.9c10.8,11.9,21.8,24.3,32.5,36.9c24.4,29.4,31.5,62,21.6,99.7c-1.9,7.4-5.2,14.3-9.6,20.6c-4.6,6.7-9.8,12.9-15.6,18.5c-6.2,5.7-12.5,11.4-18.7,16.8l-2.5,2.2c-5.5,4.5-11.4,8.4-17.6,11.9c-5.1,3.1-10.6,5.3-16.4,6.7C635.5,629.7,626.6,630.7,617.7,630.7z"/>
+</svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#processo">Como funciona</a></li>
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#depoimentos">Clientes</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:14px">
+      <a href="https://www.instagram.com/rafa1up/" target="_blank" rel="noopener noreferrer" title="Instagram" style="color:rgba(242,242,242,0.45);transition:color 0.2s;display:flex;" onmouseover="this.style.color='#83CED1'" onmouseout="this.style.color='rgba(242,242,242,0.45)'">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61590314582144&locale=pt_BR" target="_blank" rel="noopener noreferrer" title="Facebook" style="color:rgba(242,242,242,0.45);transition:color 0.2s;display:flex;" onmouseover="this.style.color='#83CED1'" onmouseout="this.style.color='rgba(242,242,242,0.45)'">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="#cta" class="nav-cta">Falar com a UP</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Marketing Digital de Performance</div>
+      <h1 class="hero-h1">
+        Seu negócio merece<br>ser visto do jeito<br><em>que ele realmente é.</em>
+      </h1>
+      <p class="hero-sub">
+        A gente não entrega só post bonito. A UP entende o seu negócio, constrói estratégia de verdade e faz o marketing trabalhar por você — todo dia.
+      </p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary">
+          Quero crescer de verdade
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1 13L13 1M13 1H5M13 1V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#processo" class="btn-ghost">
+          Como funciona
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1L7 13M7 13L2 8M7 13L12 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num"><span class="count-up" data-target="130">0</span><span>+</span></div>
+          <div class="stat-label">empresas que confiam na UP</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num"><span class="count-up" data-target="3">0</span><span>x</span></div>
+          <div class="stat-label">de crescimento nos primeiros 3 meses</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num"><span class="count-up" data-target="98">0</span><span>%</span></div>
+          <div class="stat-label">dos clientes renovam com a gente</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── TICKER ─── -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="dot"></span>Tráfego Pago</span>
+      <span class="ticker-item"><span class="dot"></span>Identidade Visual</span>
+      <span class="ticker-item"><span class="dot"></span>Landing Pages</span>
+      <span class="ticker-item"><span class="dot"></span>Social Media</span>
+      <span class="ticker-item"><span class="dot"></span>Motion Design</span>
+      <span class="ticker-item"><span class="dot"></span>CRO</span>
+      <span class="ticker-item"><span class="dot"></span>Branding</span>
+      <span class="ticker-item"><span class="dot"></span>Performance</span>
+      <span class="ticker-item"><span class="dot"></span>Email Marketing</span>
+      <span class="ticker-item"><span class="dot"></span>Estratégia Digital</span>
+      <!-- duplicate for infinite loop -->
+      <span class="ticker-item"><span class="dot"></span>Tráfego Pago</span>
+      <span class="ticker-item"><span class="dot"></span>Identidade Visual</span>
+      <span class="ticker-item"><span class="dot"></span>Landing Pages</span>
+      <span class="ticker-item"><span class="dot"></span>Social Media</span>
+      <span class="ticker-item"><span class="dot"></span>Motion Design</span>
+      <span class="ticker-item"><span class="dot"></span>CRO</span>
+      <span class="ticker-item"><span class="dot"></span>Branding</span>
+      <span class="ticker-item"><span class="dot"></span>Performance</span>
+      <span class="ticker-item"><span class="dot"></span>Email Marketing</span>
+      <span class="ticker-item"><span class="dot"></span>Estratégia Digital</span>
+    </div>
+  </div>
+
+  <!-- ─── SERVIÇOS ─── -->
+  <section id="servicos">
+    <div class="services-header reveal">
+      <div>
+        <div class="section-label">O que fazemos</div>
+        <h2 class="section-h2">O que a gente<br><em>faz de verdade</em></h2>
+      </div>
+      <a href="#cta" class="btn-primary" style="flex-shrink:0">Ver todos os serviços</a>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card featured reveal reveal-delay-1">
+        <div class="service-icon">⚡</div>
+        <span class="service-num">01</span>
+        <div class="service-title">Tráfego Pago<br>& Performance</div>
+        <p class="service-desc">Meta, Google, TikTok — a gente cuida de cada centavo investido. Sem fórmula mágica, mas com muita análise e ajuste constante até o número fazer sentido.</p>
+        <span class="service-tag">Meta · Google · TikTok Ads</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">✦</div>
+        <span class="service-num">02</span>
+        <div class="service-title">Branding Premium</div>
+        <p class="service-desc">Do logo à paleta de cores, construímos uma identidade que parece com você — e faz seu cliente entender em segundos por que escolher a sua marca.</p>
+        <span class="service-tag">Identidade · Posicionamento</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">◈</div>
+        <span class="service-num">03</span>
+        <div class="service-title">Social Media Estratégico</div>
+        <p class="service-desc">Planejamos, criamos e publicamos. Cada conteúdo tem propósito: gerar conexão, construir autoridade e, sim, vender.</p>
+        <span class="service-tag">Feed · Reels · Stories</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">▲</div>
+        <span class="service-num">04</span>
+        <div class="service-title">Landing Pages de Alta Conversão</div>
+        <p class="service-desc">Uma página bonita que não converte é só desperdício. A gente projeta cada detalhe pensando em quem vai chegar lá — e no que ela precisa sentir para agir.</p>
+        <span class="service-tag">Design · Copy · CRO</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">◎</div>
+        <span class="service-num">05</span>
+        <div class="service-title">Motion Design Cinematic</div>
+        <p class="service-desc">Reels, stories, anúncios em vídeo — conteúdo que para o polegar e faz o cliente querer saber mais sobre você.</p>
+        <span class="service-tag">Reels · Ads · Stories</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── NÚMEROS ─── -->
+  <section id="numeros">
+    <div class="numbers-grid">
+      <div class="number-item reveal">
+        <div class="number-val"><span class="count-up" data-target="130">0</span><span>+</span></div>
+        <div class="number-label">Marcas transformadas</div>
+      </div>
+      <div class="number-item reveal reveal-delay-1">
+        <div class="number-val">R$<span class="count-up" data-target="12">0</span><span>M+</span></div>
+        <div class="number-label">Em receita gerada para clientes</div>
+      </div>
+      <div class="number-item reveal reveal-delay-2">
+        <div class="number-val"><span class="count-up" data-target="340">0</span><span>%</span></div>
+        <div class="number-label">ROI médio em tráfego pago</div>
+      </div>
+      <div class="number-item reveal reveal-delay-3">
+        <div class="number-val"><span class="count-up" data-target="4">0</span><span> anos</span></div>
+        <div class="number-label">Dominando resultados</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROCESSO ─── -->
+  <section id="processo">
+    <div class="reveal">
+      <div class="section-label">Nossa metodologia</div>
+      <h2 class="section-h2">Como a gente<br><em>trabalha com você</em></h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-steps">
+        <div class="process-step active" data-step="1">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">A gente te ouve primeiro</div>
+            <div class="step-body">Antes de qualquer ação, entendemos seu negócio de verdade. Onde você está, onde quer chegar e o que está travando esse caminho.</div>
+          </div>
+        </div>
+        <div class="process-step" data-step="2">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Construímos sua identidade</div>
+            <div class="step-body">Definimos como sua marca fala, como ela aparece e qual espaço único ela ocupa — pra que o cliente certo te reconheça na hora.</div>
+          </div>
+        </div>
+        <div class="process-step" data-step="3">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Colocamos a mão na massa</div>
+            <div class="step-body">Conteúdo, tráfego, campanhas — tudo rodando junto. A gente acompanha os números de perto e ajusta o que precisar, sem esperar o mês acabar.</div>
+          </div>
+        </div>
+        <div class="process-step" data-step="4">
+          <div class="step-num">04</div>
+          <div>
+            <div class="step-title">Escalamos o que funciona</div>
+            <div class="step-body">Com a base sólida, a gente aumenta o volume do que já traz resultado. Mais investimento onde faz sentido, mais crescimento sem perder a essência da marca.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-visual reveal reveal-delay-2">
+        <div class="process-card" id="processCard">
+          <div class="process-card-num" id="processCardNum">01</div>
+          <div class="process-card-label" id="processCardLabel">Passo 01</div>
+          <div class="process-card-title" id="processCardTitle">Diagnóstico Estratégico</div>
+          <p class="process-card-desc" id="processCardDesc">Auditamos sua presença digital completa. Você sai daqui sabendo exatamente o que está freando seu crescimento — e o caminho mais rápido para mudar isso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CASES ─── -->
+  <section id="cases">
+    <div class="cases-header reveal">
+      <div>
+        <div class="section-label">Cases de sucesso</div>
+        <h2 class="section-h2">Resultados que<br><em>falam por si</em></h2>
+      </div>
+      <a href="#cta" class="btn-ghost" style="font-size:14px">Ver todos os cases →</a>
+    </div>
+
+    <div class="cases-grid">
+      <div class="case-card reveal reveal-delay-1">
+        <span class="case-tag">E-commerce · Fashion</span>
+        <div class="case-title">Marca de moda local transforma-se em referência nacional</div>
+        <p class="case-desc">A marca tinha produto bom mas ninguém sabia que ela existia. A gente mudou isso.</p>
+        <div class="case-result">
+          <div class="case-result-num">+480%</div>
+          <div class="case-result-label">em receita<br>em 90 dias</div>
+        </div>
+      </div>
+      <div class="case-card reveal reveal-delay-2">
+        <span class="case-tag">Saúde & Bem-estar · B2C</span>
+        <div class="case-title">Clínica médica domina pesquisas locais e triplicou agendamentos</div>
+        <p class="case-desc">O consultório estava cheio de capacidade ociosa. Com uma presença digital honesta e bem feita, isso mudou rápido.</p>
+        <div class="case-result">
+          <div class="case-result-num">3x</div>
+          <div class="case-result-label">mais consultas<br>agendadas/mês</div>
+        </div>
+      </div>
+      <div class="case-card reveal reveal-delay-3">
+        <span class="case-tag">Imóveis · Alto Padrão</span>
+        <div class="case-title">Incorporadora vende 100% das unidades antes do lançamento</div>
+        <p class="case-desc">Construímos expectativa antes mesmo do lançamento. Quando chegou a hora, os interessados já estavam prontos para comprar.</p>
+        <div class="case-result">
+          <div class="case-result-num">100%</div>
+          <div class="case-result-label">vendido antes<br>do lançamento</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DEPOIMENTOS ─── -->
+  <section id="depoimentos">
+    <div class="reveal">
+      <div class="section-label">O que nossos clientes dizem</div>
+      <h2 class="section-h2">Quem escolheu a UP<br><em>não volta atrás</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Antes eu postava sem saber se adiantava alguma coisa. Hoje eu vejo o resultado direto no WhatsApp. Valeu muito."</p>
+        <div class="t-author">
+          <div class="t-avatar">AM</div>
+          <div>
+            <div class="t-name">Ana Miranda</div>
+            <div class="t-role">CEO · Clínica Estética Lumière</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"O que mais me surpreendeu foi a transparência. Eles mostram tudo, explicam tudo. Parece que é time nosso mesmo."</p>
+        <div class="t-author">
+          <div class="t-avatar">RC</div>
+          <div>
+            <div class="t-name">Rafael Costa</div>
+            <div class="t-role">Fundador · Loja Vibe Store</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"A gente tinha uma verba pequena e um prazo apertado. A UP fez acontecer mesmo assim. Superou o que eu esperava."</p>
+        <div class="t-author">
+          <div class="t-avatar">PO</div>
+          <div>
+            <div class="t-name">Pedro Oliveira</div>
+            <div class="t-role">Diretor · Construtora Apex</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── DASHBOARD DE SEGMENTOS ─── -->
+  <section id="segmentos" style="background:var(--dark);padding:100px 5vw;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(87,153,155,0.10),transparent),radial-gradient(ellipse 40% 40% at 90% 80%,rgba(87,153,155,0.06),transparent);pointer-events:none;"></div>
+
+    <div class="reveal" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;">
+      <div class="section-label">Resultados por segmento</div>
+      <h2 class="section-h2" style="margin-bottom:12px;">Veja o que o marketing<br><em>pode fazer pelo seu negócio</em></h2>
+      <p style="font-size:15px;color:rgba(242,242,242,0.45);margin-bottom:44px;max-width:560px;line-height:1.65;">Selecione o segmento e explore projeções baseadas em estratégias que a gente já aplicou. Arraste o simulador e veja o potencial do seu investimento.</p>
+
+      <!-- TAB SELECTOR -->
+      <div id="segTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;"></div>
+
+      <!-- ROW 1: Header card + KPIs + Radar -->
+      <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;margin-bottom:14px;" class="dash-row-1">
+        <div id="segHeadCard" style="border:1px solid rgba(131,206,209,0.28);border-radius:24px;padding:32px;background:linear-gradient(135deg,rgba(87,153,155,0.16),rgba(87,153,155,0.04));position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:200px;">
+          <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(131,206,209,0.22),transparent 70%);filter:blur(20px);pointer-events:none;"></div>
+          <div style="position:relative;z-index:1;">
+            <div id="segIcon" style="width:36px;height:36px;margin-bottom:14px;"></div>
+            <div id="segTitle" style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-0.03em;margin-bottom:8px;"></div>
+            <div id="segDesc" style="font-size:13px;line-height:1.65;color:rgba(242,242,242,0.5);"></div>
+          </div>
+          <div id="metaChips" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;position:relative;z-index:1;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;" id="kpiGrid"></div>
+        <div style="border:1px solid var(--glass-border);border-radius:24px;padding:24px;background:var(--glass);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;text-align:center;">Potencial por canal</div>
+          <canvas id="radarCanvas" width="200" height="200" style="max-width:200px;"></canvas>
+        </div>
+      </div>
+
+      <!-- ROW 2: Line chart + Timeline -->
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px;" class="dash-row-2">
+        <div style="border:1px solid var(--glass-border);border-radius:24px;padding:28px;background:var(--glass);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;letter-spacing:-0.025em;" id="chartTitle"></div>
+              <div style="font-size:11px;color:rgba(242,242,242,0.35);margin-top:3px;" id="chartSub"></div>
+            </div>
+            <div style="font-size:11px;display:flex;gap:16px;align-items:center;flex-shrink:0;">
+              <span style="display:flex;align-items:center;gap:6px;color:rgba(242,242,242,0.35);">
+                <svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="4 3"/></svg>Sem estratégia
+              </span>
+              <span style="display:flex;align-items:center;gap:6px;color:var(--teal-light);">
+                <svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#57999B" stroke-width="2.5"/></svg>Com a UP
+              </span>
+            </div>
+          </div>
+          <canvas id="lineCanvas" width="600" height="200" style="width:100%;display:block;"></canvas>
+          <div id="chartLabels" style="display:flex;justify-content:space-between;margin-top:8px;padding:0 6px;"></div>
+        </div>
+        <div style="border:1px solid var(--glass-border);border-radius:24px;padding:28px;background:var(--glass);">
+          <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;margin-bottom:20px;letter-spacing:-0.02em;">O que esperar em cada etapa</div>
+          <div id="timelineSteps"></div>
+        </div>
+      </div>
+
+      <!-- ROW 3: Simulator -->
+      <div style="border:1px solid rgba(131,206,209,0.22);border-radius:24px;padding:36px;background:linear-gradient(135deg,rgba(87,153,155,0.10),rgba(87,153,155,0.02));position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:500px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(87,153,155,0.18),transparent 65%);filter:blur(30px);pointer-events:none;"></div>
+        <div style="position:relative;z-index:1;">
+
+          <!-- Header -->
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:28px;">
+            <div>
+              <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-0.025em;" id="sliderTitle">Simule seu retorno</div>
+              <div style="font-size:12px;color:rgba(242,242,242,0.4);margin-top:4px;" id="sliderSub">Arraste para calcular o potencial do seu investimento</div>
+            </div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:800;letter-spacing:-0.04em;color:var(--teal-light);" id="sliderInvestDisplay">R$ 1.500</div>
+          </div>
+
+          <!-- Drag hint -->
+          <div id="dragHint" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;transition:opacity 0.4s;">
+            <svg width="38" height="12" viewBox="0 0 38 12" fill="none">
+              <line x1="1" y1="6" x2="37" y2="6" stroke="#83CED1" stroke-width="1.5" stroke-linecap="round"/>
+              <polyline points="6,1 1,6 6,11" stroke="#83CED1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="32,1 37,6 32,11" stroke="#83CED1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite"/>
+            </svg>
+            <span style="font-size:10px;color:rgba(131,206,209,0.6);letter-spacing:0.08em;text-transform:uppercase;font-weight:700;">Arraste para simular</span>
+          </div>
+
+          <!-- Track wrapper -->
+          <div style="position:relative;margin-bottom:32px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(242,242,242,0.3);margin-bottom:16px;">
+              <span id="sliderMin"></span><span id="sliderMax"></span>
+            </div>
+            <div id="sliderTrack" style="position:relative;height:6px;background:rgba(255,255,255,0.08);border-radius:3px;">
+              <div id="sliderFill" style="position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:3px;width:40%;transition:width 0.12s linear;"></div>
+              <div id="sliderThumb" style="position:absolute;top:50%;transform:translate(-50%,-50%);left:40%;width:26px;height:26px;border-radius:50%;background:var(--teal-light);box-shadow:0 0 0 5px rgba(131,206,209,0.18),0 0 20px rgba(131,206,209,0.45);cursor:grab;z-index:2;display:flex;align-items:center;justify-content:center;">
+                <div id="thumbPulse" style="position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(131,206,209,0.45);animation:thumbRing 1.8s ease-out infinite;pointer-events:none;"></div>
+                <!-- two lines icon -->
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="flex-shrink:0;">
+                  <line x1="3" y1="3" x2="7" y2="3" stroke="rgba(4,20,20,0.65)" stroke-width="1.3" stroke-linecap="round"/>
+                  <line x1="3" y1="7" x2="7" y2="7" stroke="rgba(4,20,20,0.65)" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <input type="range" id="investSlider" min="500" max="5000" step="50" value="1500"
+              style="position:absolute;top:-6px;left:0;width:100%;height:36px;opacity:0;cursor:grab;margin:0;z-index:3;">
+          </div>
+
+          <!-- Result cards: 4 clean boxes, no icons -->
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;" id="sliderResults" class="sim-results-grid"></div>
+
+          <!-- Investment vs Return bar -->
+          <div style="border:1px solid var(--glass-border);border-radius:16px;padding:20px 24px;background:var(--glass);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
+              <span style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.02em;color:rgba(242,242,242,0.5);text-transform:uppercase;">Investimento vs Retorno</span>
+              <span id="roiLabel" style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:var(--teal-light);letter-spacing:-0.02em;"></span>
+            </div>
+            <!-- Two-bar comparison -->
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div>
+                <div style="font-size:10px;color:rgba(242,242,242,0.3);margin-bottom:5px;letter-spacing:0.04em;">INVESTIMENTO</div>
+                <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;">
+                  <div id="investBar" style="height:100%;background:rgba(255,255,255,0.2);border-radius:4px;width:30%;transition:width 0.45s cubic-bezier(0.16,1,0.3,1);"></div>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:10px;color:rgba(242,242,242,0.3);margin-bottom:5px;letter-spacing:0.04em;">RETORNO ESTIMADO</div>
+                <div style="height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;">
+                  <div id="roiBar" style="height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:4px;width:70%;transition:width 0.45s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 14px rgba(87,153,155,0.45);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <style>
+    .seg-tab {
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 18px;border-radius:999px;
+      border:1px solid var(--glass-border);
+      background:var(--glass);
+      color:rgba(242,242,242,0.45);
+      font-family:'Montserrat',sans-serif;
+      font-size:12px;font-weight:600;
+      cursor:pointer;transition:all 0.25s;
+      letter-spacing:-0.01em;white-space:nowrap;
+    }
+    .seg-tab:hover { border-color:rgba(131,206,209,0.3);color:var(--white);background:rgba(87,153,155,0.07); }
+    .seg-tab.active {
+      background:linear-gradient(135deg,rgba(87,153,155,0.22),rgba(87,153,155,0.06));
+      border-color:rgba(131,206,209,0.42);
+      color:var(--teal-light);
+      box-shadow:0 0 18px rgba(87,153,155,0.12);
+    }
+    .kpi-card {
+      border:1px solid var(--glass-border);
+      border-radius:18px;padding:18px 16px;
+      background:var(--glass);
+      transition:all 0.3s;
+      position:relative;overflow:hidden;
+    }
+    .kpi-card::after {
+      content:"";position:absolute;inset:0;border-radius:18px;
+      opacity:0;transition:opacity 0.3s;
+      background:radial-gradient(circle at 50% 0%,rgba(87,153,155,0.1),transparent 65%);
+    }
+    .kpi-card:hover { border-color:rgba(131,206,209,0.25);transform:translateY(-2px); }
+    .kpi-card:hover::after { opacity:1; }
+    .kpi-val {
+      font-family:'Montserrat',sans-serif;
+      font-weight:800;font-size:1.7rem;
+      letter-spacing:-0.055em;color:var(--white);line-height:1;
+      position:relative;z-index:1;
+    }
+    .kpi-val span { color:var(--teal-light); }
+    .kpi-label { font-size:11px;color:rgba(242,242,242,0.38);margin-top:6px;line-height:1.4;position:relative;z-index:1; }
+    .meta-chip {
+      display:inline-flex;align-items:center;gap:5px;
+      padding:5px 10px;border-radius:999px;
+      border:1px solid rgba(131,206,209,0.16);
+      background:rgba(87,153,155,0.09);
+      font-size:10px;font-weight:600;
+      letter-spacing:0.02em;color:rgba(242,242,242,0.55);
+    }
+    .meta-chip strong { color:var(--teal-light);font-weight:700; }
+    .tl-step {
+      display:flex;gap:14px;padding:12px 0;
+      border-bottom:1px solid var(--glass-border);
+    }
+    .tl-step:last-child { border-bottom:none;padding-bottom:0; }
+    .tl-dot {
+      flex-shrink:0;width:26px;height:26px;border-radius:50%;
+      background:rgba(87,153,155,0.13);border:1px solid rgba(131,206,209,0.28);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Montserrat',sans-serif;font-size:10px;font-weight:800;
+      color:var(--teal-light);margin-top:1px;
+    }
+    .tl-week { font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--teal);letter-spacing:0.05em;text-transform:uppercase; }
+    .tl-desc { font-size:12px;color:rgba(242,242,242,0.5);line-height:1.5;margin-top:2px; }
+    .sim-res {
+      border:1px solid var(--glass-border);border-radius:16px;
+      padding:20px 16px;background:var(--glass);text-align:center;
+      transition:border-color 0.3s;
+    }
+    .sim-res:hover { border-color:rgba(131,206,209,0.22); }
+    .sim-res-label {
+      font-size:10px;color:rgba(242,242,242,0.35);
+      margin-bottom:10px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;
+    }
+    .sim-res-val {
+      font-family:'Montserrat',sans-serif;font-weight:800;
+      font-size:1.4rem;letter-spacing:-0.04em;color:var(--white);line-height:1;
+    }
+    .sim-res-val em { color:var(--teal-light);font-style:normal; }
+    .sim-res-accent {
+      border-color:rgba(131,206,209,0.22) !important;
+      background:linear-gradient(135deg,rgba(87,153,155,0.12),rgba(87,153,155,0.03)) !important;
+    }
+    .sim-res-accent .sim-res-val { color:var(--teal-light); }
+    @keyframes thumbRing {
+      0%   { transform:scale(0.8);opacity:0.8; }
+      70%  { transform:scale(2.0);opacity:0; }
+      100% { transform:scale(2.0);opacity:0; }
+    }
+    #investSlider:active { cursor:grabbing; }
+    @media(max-width:960px){
+      .dash-row-1 { grid-template-columns:1fr !important; }
+      .dash-row-2 { grid-template-columns:1fr !important; }
+      .sim-results-grid { grid-template-columns:1fr 1fr !important; }
+    }
+    @media(max-width:600px){
+      .sim-results-grid { grid-template-columns:1fr 1fr !important; }
+      #segTabs { gap:6px; }
+      .seg-tab { padding:9px 12px;font-size:11px; }
+    }
+  </style>
+
+  <script>
+  window.requestAnimationFrame=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(cb){return setTimeout(cb,16);};
+  window.cancelAnimationFrame=window.cancelAnimationFrame||clearTimeout;
+  </script>
+  <!-- GitHub Pages compat polyfill -->
+  <script>if(!Math.hypot){Math.hypot=function(){var s=0;for(var i=0;i<arguments.length;i++)s+=arguments[i]*arguments[i];return Math.sqrt(s);};}</script>
+  <script>
+  (function(){
+    /* ── SVG ICONS (no emoji) ── */
+    var ICONS = {
+      clinica: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="28" height="22" rx="3"/><line x1="18" y1="13" x2="18" y2="23"/><line x1="13" y1="18" x2="23" y2="18"/><path d="M12 8V6a2 2 0 012-2h8a2 2 0 012 2v2"/></svg>',
+      escritorio: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30V10l12-6 12 6v20"/><rect x="13" y="20" width="10" height="10"/><path d="M13 14h3m3 0h3M13 18h2"/></svg>',
+      varejo: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h28l-3 12H7L4 8z"/><circle cx="13" cy="30" r="2"/><circle cx="25" cy="30" r="2"/><path d="M4 8L2 4"/></svg>',
+      ecommerce: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="30" height="20" rx="3"/><path d="M12 10V7a6 6 0 0112 0v3"/><line x1="3" y1="17" x2="33" y2="17"/></svg>',
+      educacao: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4L34 12l-16 8L2 12z"/><path d="M6 16v8c0 3 5.4 6 12 6s12-3 12-6v-8"/><line x1="34" y1="12" x2="34" y2="22"/></svg>',
+    };
+
+    var segs = {
+      clinica: {
+        svgKey: 'clinica', iconColor: '#83CED1',
+        title: 'Clínicas & Consultórios',
+        desc: 'Médicos, dentistas e psicólogos com agenda não tão cheia quanto podia estar. O paciente certo está buscando — a questão é se ele te encontra primeiro.',
+        kpis: [
+          { val:'+40', suf:'%',   label:'Mais agendamentos em 60 dias' },
+          { val:'2–3', suf:'×',   label:'Aumento de visibilidade local' },
+          { val:'R$8k',suf:'+',   label:'Ticket médio paciente/ano' },
+          { val:'1–2', suf:'sem', label:'Ciclo médio de decisão' },
+        ],
+        meta: { ciclo:'1–2 semanas', ticket:'R$ 300–800/consulta', decisor:'O próprio profissional' },
+        radar: [85, 55, 65, 92, 40, 70],
+        chart: { title:'Novos agendamentos / mês', sub:'Projeção baseada em clínicas atendidas pela UP',
+          labels:['Mês 1','Mês 2','Mês 3','Mês 4','Mês 5','Mês 6'],
+          before:[18,19,20,18,21,20], after:[18,26,34,42,51,62] },
+        timeline:[
+          { week:'Sem 1–2', desc:'Diagnóstico digital, Google Meu Negócio otimizado, conteúdos de autoridade no Instagram.' },
+          { week:'Sem 3–4', desc:'Google Ads ativado para capturar buscas ativas pelo serviço na sua região.' },
+          { week:'Mês 2',   desc:'Agendamentos crescendo. Ajuste de segmentação e escala do que funciona.' },
+          { week:'Mês 3+',  desc:'Agenda consistentemente mais cheia. Indicações digitais multiplicando.' },
+        ],
+        slider:{ label:'Investimento mensal em mídia', min:500, max:3000,
+          rateReturn:12, rateUnit:0.024,
+          labels:['Agendamentos/mês','Novos pacientes','Receita gerada','ROI'] }
+      },
+      escritorio: {
+        svgKey: 'escritorio', iconColor: '#83CED1',
+        title: 'Escritórios de Serviços',
+        desc: 'Contadores, advogados e corretores que precisam aparecer como referência. Aqui autoridade vale mais que volume — o cliente fecha por confiança.',
+        kpis: [
+          { val:'+65', suf:'%',   label:'Leads qualificados em 90 dias' },
+          { val:'3–5', suf:'×',   label:'Mais visibilidade nas buscas' },
+          { val:'R$5k',suf:'+',   label:'Ticket médio do contrato' },
+          { val:'2–4', suf:'sem', label:'Ciclo médio de decisão' },
+        ],
+        meta: { ciclo:'2–4 semanas', ticket:'R$ 2–8k/contrato', decisor:'Sócio ou diretor' },
+        radar: [62, 75, 25, 90, 94, 55],
+        chart: { title:'Leads qualificados / mês', sub:'Escritórios atendidos — média de resultado',
+          labels:['Mês 1','Mês 2','Mês 3','Mês 4','Mês 5','Mês 6'],
+          before:[4,4,5,4,5,5], after:[4,7,11,16,20,26] },
+        timeline:[
+          { week:'Sem 1–2', desc:'Posicionamento de autoridade: LinkedIn otimizado, conteúdo de credibilidade.' },
+          { week:'Sem 3–4', desc:'SEO local + conteúdo educativo respondendo o que seus clientes buscam.' },
+          { week:'Mês 2',   desc:'Primeiros leads por indicação digital. Reputação online trabalhando por você.' },
+          { week:'Mês 3+',  desc:'Pipeline previsível. Clientes chegando por autoridade, não só boca-a-boca.' },
+        ],
+        slider:{ label:'Investimento mensal em conteúdo e mídia', min:800, max:4000,
+          rateReturn:5000, rateUnit:0.007,
+          labels:['Leads/mês','Contratos potenciais','Receita gerada','ROI'] }
+      },
+      varejo: {
+        svgKey: 'varejo', iconColor: '#83CED1',
+        title: 'Varejo & Loja Física',
+        desc: 'Restaurantes, pet shops, lojas de nicho que querem mais movimento. Clientes próximos, fechamento rápido e indicação em cadeia quando a estratégia está certa.',
+        kpis: [
+          { val:'+90', suf:'%',    label:'Mais alcance local em 30 dias' },
+          { val:'4–6', suf:'×',    label:'Mais visitas ao Google Perfil' },
+          { val:'R$150',suf:'+',   label:'Ticket médio por visita' },
+          { val:'1–5', suf:'dias', label:'Ciclo médio de decisão' },
+        ],
+        meta: { ciclo:'1–5 dias', ticket:'R$ 80–300/visita', decisor:'O próprio dono' },
+        radar: [90, 94, 78, 60, 18, 96],
+        chart: { title:'Clientes novos / mês', sub:'Lojas físicas atendidas — projeção de crescimento',
+          labels:['Mês 1','Mês 2','Mês 3','Mês 4','Mês 5','Mês 6'],
+          before:[60,62,61,63,60,64], after:[60,78,95,115,138,162] },
+        timeline:[
+          { week:'Sem 1',   desc:'Google Meu Negócio otimizado, conteúdos de produto e bastidores no Instagram.' },
+          { week:'Sem 2–3', desc:'Meta Ads ativado com segmentação por raio da loja.' },
+          { week:'Mês 2',   desc:'Movimento crescendo. Reels gerando compartilhamentos e indicações espontâneas.' },
+          { week:'Mês 3+',  desc:'Base de clientes recorrentes formada digitalmente. Comunidade local engajada.' },
+        ],
+        slider:{ label:'Investimento mensal em mídia local', min:300, max:2500,
+          rateReturn:150, rateUnit:0.09,
+          labels:['Novos clientes/mês','Clientes recorrentes','Receita gerada','ROI'] }
+      },
+      ecommerce: {
+        svgKey: 'ecommerce', iconColor: '#83CED1',
+        title: 'E-commerce',
+        desc: 'Lojas online que precisam escalar além do tráfego orgânico. Produto bom não é suficiente — sem visibilidade paga e estratégia de retenção, o crescimento trava.',
+        kpis: [
+          { val:'+120',suf:'%',   label:'Mais pedidos em 90 dias' },
+          { val:'3–8', suf:'×',   label:'ROAS médio nas campanhas' },
+          { val:'35',  suf:'%',   label:'Taxa de recompra com nutrição' },
+          { val:'7–14',suf:'dias',label:'Ciclo médio de decisão' },
+        ],
+        meta: { ciclo:'7–14 dias', ticket:'R$ 150–600/pedido', decisor:'Comprador direto' },
+        radar: [78, 88, 82, 55, 20, 95],
+        chart: { title:'Pedidos / mês', sub:'E-commerces atendidos — crescimento após ativação de mídia',
+          labels:['Mês 1','Mês 2','Mês 3','Mês 4','Mês 5','Mês 6'],
+          before:[80,82,79,83,80,82], after:[80,108,140,178,220,270] },
+        timeline:[
+          { week:'Sem 1–2', desc:'Auditoria de catálogo, pixel e campanhas. Estrutura de tracking correta.' },
+          { week:'Sem 3–4', desc:'Meta Ads e Google Shopping ativados com criativos segmentados por produto.' },
+          { week:'Mês 2',   desc:'Remarketing e e-mail de recuperação de carrinho. Retenção começando a escalar.' },
+          { week:'Mês 3+',  desc:'ROAS estabilizado. Lookalike audiences expandindo a base de compradores.' },
+        ],
+        slider:{ label:'Investimento mensal em mídia paga', min:1000, max:8000,
+          rateReturn:300, rateUnit:0.038,
+          labels:['Pedidos/mês','Clientes novos','Receita gerada','ROAS'] }
+      },
+      educacao: {
+        svgKey: 'educacao', iconColor: '#83CED1',
+        title: 'Educação & Cursos',
+        desc: 'Escolas, infoprodutores e plataformas que precisam encher turmas e vender cursos com consistência. A autoridade do professor + tráfego certo = matrículas previsíveis.',
+        kpis: [
+          { val:'+80', suf:'%',   label:'Mais matrículas em 60 dias' },
+          { val:'5–10',suf:'×',   label:'Alcance em lançamentos' },
+          { val:'R$2k',suf:'+',   label:'Ticket médio do curso' },
+          { val:'7–21',suf:'dias',label:'Ciclo médio de decisão' },
+        ],
+        meta: { ciclo:'7–21 dias', ticket:'R$ 500–5k/matrícula', decisor:'Aluno ou responsável' },
+        radar: [65, 90, 85, 50, 60, 88],
+        chart: { title:'Matrículas / mês', sub:'Instituições e infoprodutores atendidos',
+          labels:['Mês 1','Mês 2','Mês 3','Mês 4','Mês 5','Mês 6'],
+          before:[22,23,22,24,22,23], after:[22,32,44,58,72,90] },
+        timeline:[
+          { week:'Sem 1–2', desc:'Posicionamento do docente como autoridade. Instagram e YouTube como canal de conteúdo.' },
+          { week:'Sem 3–4', desc:'Funil de captação: isca digital + página de inscrição + e-mail de nutrição.' },
+          { week:'Mês 2',   desc:'Primeira turma ou lançamento com tráfego pago. Validação do funil.' },
+          { week:'Mês 3+',  desc:'Turmas recorrentes com lista aquecida. Crescimento orgânico sustentável.' },
+        ],
+        slider:{ label:'Investimento mensal em conteúdo e mídia', min:600, max:5000,
+          rateReturn:2000, rateUnit:0.014,
+          labels:['Matrículas/mês','Leads gerados','Receita gerada','ROI'] }
+      }
+    };
+
+    var SEG_ORDER = ['clinica','escritorio','varejo','ecommerce','educacao'];
+    var SEG_LABELS = {
+      clinica:    'Clínicas & Consultórios',
+      escritorio: 'Escritórios de Serviços',
+      varejo:     'Varejo & Loja Física',
+      ecommerce:  'E-commerce',
+      educacao:   'Educação & Cursos',
+    };
+
+    var currentSeg = 'clinica';
+    var radarLabels = ['Google Ads','Instagram','TikTok','SEO Local','LinkedIn','Meta Ads'];
+    var lineAnimId = null;
+    var sliderHintHidden = false;
+    var demoAnimId = null;
+
+    /* ── BUILD TABS ── */
+    (function buildTabs(){
+      var container = document.getElementById('segTabs');
+      SEG_ORDER.forEach(function(key){
+        var btn = document.createElement('button');
+        btn.className = 'seg-tab' + (key === 'clinica' ? ' active' : '');
+        btn.setAttribute('data-seg', key);
+        btn.textContent = SEG_LABELS[key];
+        (function(k){ btn.onclick = function(){ window.switchSeg(k); }; })(key);
+        container.appendChild(btn);
+      });
+    })();
+
+    /* ── RADAR ── */
+    function drawRadar(values) {
+      if(!values || !values.length) return;
+      var canvas = document.getElementById('radarCanvas');
+      if(!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      var W = canvas.width, H = canvas.height;
+      var cx = W/2, cy = H/2, R = Math.min(W,H)/2 - 28, N = values.length;
+      ctx.clearRect(0,0,W,H);
+      for(var ring=1;ring<=4;ring++){
+        var rr = R*ring/4; ctx.beginPath();
+        for(var j=0;j<N;j++){
+          var a=Math.PI*2*j/N-Math.PI/2, xx=cx+rr*Math.cos(a), yy=cy+rr*Math.sin(a);
+          j===0?ctx.moveTo(xx,yy):ctx.lineTo(xx,yy);
+        }
+        ctx.closePath(); ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=1; ctx.stroke();
+      }
+      for(var i=0;i<N;i++){
+        var a=Math.PI*2*i/N-Math.PI/2;
+        ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));
+        ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=1; ctx.stroke();
+        ctx.font='9px Inter,sans-serif'; ctx.fillStyle='rgba(242,242,242,0.32)';
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText(radarLabels[i], cx+(R+18)*Math.cos(a), cy+(R+18)*Math.sin(a));
+      }
+      ctx.beginPath();
+      for(var i=0;i<N;i++){
+        var a=Math.PI*2*i/N-Math.PI/2, rv=R*values[i]/100;
+        i===0?ctx.moveTo(cx+rv*Math.cos(a),cy+rv*Math.sin(a)):ctx.lineTo(cx+rv*Math.cos(a),cy+rv*Math.sin(a));
+      }
+      ctx.closePath();
+      var g=ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+      g.addColorStop(0,'rgba(131,206,209,0.32)'); g.addColorStop(1,'rgba(87,153,155,0.06)');
+      ctx.fillStyle=g; ctx.fill();
+      ctx.strokeStyle='rgba(131,206,209,0.65)'; ctx.lineWidth=1.5; ctx.stroke();
+      for(var i=0;i<N;i++){
+        var a=Math.PI*2*i/N-Math.PI/2, rd=R*values[i]/100;
+        ctx.beginPath(); ctx.arc(cx+rd*Math.cos(a),cy+rd*Math.sin(a),3.5,0,Math.PI*2);
+        ctx.fillStyle='#83CED1'; ctx.fill();
+      }
+    }
+
+    /* ── LINE CHART ── */
+    function drawLine(s, progress) {
+      if(!s || !s.chart || !s.chart.after || s.chart.after.length < 2) return;
+      var canvas = document.getElementById('lineCanvas');
+      if(!canvas || !canvas.getContext) return;
+      var W=canvas.width, H=canvas.height, ctx=canvas.getContext('2d');
+      var pL=40,pR=16,pT=18,pB=8, cW=W-pL-pR, cH=H-pT-pB;
+      var d=s.chart, all=d.before.concat(d.after);
+      var maxV=Math.max.apply(null,all)*1.15, minV=Math.min.apply(null,all)*0.85, rng=maxV-minV, n=d.labels.length;
+      ctx.clearRect(0,0,W,H);
+      for(var g=0;g<=4;g++){
+        var gy=pT+cH-cH*g/4;
+        ctx.beginPath(); ctx.moveTo(pL,gy); ctx.lineTo(W-pR,gy);
+        ctx.strokeStyle='rgba(255,255,255,0.04)'; ctx.lineWidth=1; ctx.stroke();
+        ctx.font='9px Inter,sans-serif'; ctx.fillStyle='rgba(242,242,242,0.22)';
+        ctx.textAlign='right'; ctx.textBaseline='middle';
+        ctx.fillText(Math.round(minV+rng*g/4), pL-4, gy);
+      }
+      function pt(i,v){ return {x:pL+i/(n-1)*cW, y:pT+cH-(v-minV)/rng*cH}; }
+      /* before dashed */
+      ctx.beginPath();
+      d.before.forEach(function(v,i){var p=pt(i,v); i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);});
+      ctx.strokeStyle='rgba(255,255,255,0.15)'; ctx.lineWidth=1.5; ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]);
+      /* after animated */
+      var pts=d.after.map(function(v,i){return pt(i,v);});
+      var tot=0; for(var i=1;i<pts.length;i++) tot+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+      var drawLen=tot*Math.min(progress,1);
+      /* fill */
+      ctx.save(); ctx.beginPath(); ctx.moveTo(pts[0].x,pT+cH);
+      pts.forEach(function(p){ctx.lineTo(p.x,p.y);}); ctx.lineTo(pts[pts.length-1].x,pT+cH);
+      ctx.closePath();
+      var fg=ctx.createLinearGradient(0,pT,0,pT+cH);
+      fg.addColorStop(0,'rgba(87,153,155,0.16)'); fg.addColorStop(1,'rgba(87,153,155,0)');
+      ctx.fillStyle=fg; ctx.globalAlpha=Math.min(progress*1.5,1); ctx.fill(); ctx.restore();
+      /* line */
+      ctx.save(); ctx.beginPath();
+      var walked=0,done=false;
+      for(var ii=0;ii<pts.length-1&&!done;ii++){
+        var seg=Math.hypot(pts[ii+1].x-pts[ii].x,pts[ii+1].y-pts[ii].y);
+        if(walked+seg>=drawLen){
+          var fr=(drawLen-walked)/seg;
+          ii===0&&ctx.moveTo(pts[0].x,pts[0].y);
+          ctx.lineTo(pts[ii].x+(pts[ii+1].x-pts[ii].x)*fr, pts[ii].y+(pts[ii+1].y-pts[ii].y)*fr);
+          done=true;
+        } else { ii===0&&ctx.moveTo(pts[0].x,pts[0].y); ctx.lineTo(pts[ii+1].x,pts[ii+1].y); walked+=seg; }
+      }
+      var lg=ctx.createLinearGradient(pL,0,W-pR,0);
+      lg.addColorStop(0,'#57999B'); lg.addColorStop(1,'#83CED1');
+      ctx.strokeStyle=lg; ctx.lineWidth=2.5; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.stroke(); ctx.restore();
+      if(progress>=1){
+        pts.forEach(function(p,i){
+          ctx.beginPath(); ctx.arc(p.x,p.y,4,0,Math.PI*2); ctx.fillStyle='#57999B'; ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x,p.y,2.5,0,Math.PI*2); ctx.fillStyle='#83CED1'; ctx.fill();
+          ctx.font='bold 10px Montserrat,sans-serif'; ctx.fillStyle='rgba(131,206,209,0.85)';
+          ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(d.after[i],p.x,p.y-7);
+        });
+      }
+      var lel=document.getElementById('chartLabels'); lel.innerHTML='';
+      d.labels.forEach(function(l){
+        var sp=document.createElement('span');
+        sp.style.cssText='font-size:10px;color:rgba(242,242,242,0.25);text-align:center;';
+        sp.textContent=l; lel.appendChild(sp);
+      });
+    }
+
+    function animateLine(s){
+      if(!s || !s.chart) return;
+      if(lineAnimId) cancelAnimationFrame(lineAnimId);
+      var start=null;
+      function step(ts){ if(!start) start=ts; var p=(ts-start)/900; drawLine(s,p); p<1?lineAnimId=requestAnimationFrame(step):drawLine(s,1); }
+      lineAnimId=requestAnimationFrame(step);
+    }
+
+    /* ── SLIDER HELPERS ── */
+    function syncThumb(pct){
+      var thumb=document.getElementById('sliderThumb');
+      var fill=document.getElementById('sliderFill');
+      if(thumb) thumb.style.left=(pct*100)+'%';
+      if(fill)  fill.style.width=(pct*100)+'%';
+    }
+
+    function hideDragHint(){
+      if(sliderHintHidden) return;
+      sliderHintHidden=true;
+      var h=document.getElementById('dragHint'), p=document.getElementById('thumbPulse');
+      if(h) h.style.opacity='0';
+      if(p){ p.style.animation='none'; p.style.opacity='0'; }
+      if(demoAnimId){ clearTimeout(demoAnimId); demoAnimId=null; }
+    }
+
+    function updateSlider(sl, val){
+      if(!sl || isNaN(val)) return;
+      var pct=(val-sl.min)/(sl.max-sl.min);
+      syncThumb(pct);
+      document.getElementById('sliderInvestDisplay').textContent='R$ '+val.toLocaleString('pt-BR');
+
+      var units   = Math.round(val * sl.rateUnit);          /* agendamentos / leads / pedidos */
+      var recorr  = Math.round(units * 0.35);
+      var receita = units * sl.rateReturn;
+      var roi     = Math.round((receita / val) * 100);
+
+      /* Labels */
+      var lbls = sl.labels;
+      document.getElementById('sliderResults').innerHTML =
+        '<div class="sim-res"><div class="sim-res-label">'+lbls[0]+'</div><div class="sim-res-val">'+units+'<em>+</em></div></div>'+
+        '<div class="sim-res"><div class="sim-res-label">'+lbls[1]+'</div><div class="sim-res-val">'+recorr+'<em>+</em></div></div>'+
+        '<div class="sim-res"><div class="sim-res-label">'+lbls[2]+'</div><div class="sim-res-val" style="font-size:1.15rem;">R$&nbsp;'+receita.toLocaleString('pt-BR')+'</div></div>'+
+        '<div class="sim-res sim-res-accent"><div class="sim-res-label">'+lbls[3]+'</div><div class="sim-res-val">'+roi+'<em>%</em></div></div>';
+
+      /* ROI bar — investBar = 30% fixo (referência), roiBar proporcional */
+      var roiPct = Math.min(roi / 800 * 100, 100);
+      document.getElementById('investBar').style.width = '30%';
+      document.getElementById('roiBar').style.width = roiPct + '%';
+      document.getElementById('roiLabel').textContent = roi + '% de ROI estimado';
+    }
+
+    function runDemoAnimation(sl){
+      if(!sl) return;
+      if(sliderHintHidden) return;
+      var slider=document.getElementById('investSlider');
+      var mid=Math.round((sl.min+sl.max)/2);
+      var steps=[mid, Math.round(mid*1.6), mid];
+      var idx=0;
+      function step(){ if(sliderHintHidden) return; slider.value=steps[idx]; updateSlider(sl,steps[idx]); idx++; if(idx<steps.length) demoAnimId=setTimeout(step,700); }
+      demoAnimId=setTimeout(step,400);
+    }
+
+    /* ── RENDER SEGMENT ── */
+    function renderSeg(key){
+      var s=segs[key];
+      if(!s){ console.warn('Unknown segment key:', key); return; }
+      /* icon */
+      var ic=document.getElementById('segIcon');
+      ic.innerHTML=ICONS[s.svgKey]||'';
+      ic.style.color=s.iconColor;
+      document.getElementById('segTitle').textContent=s.title;
+      document.getElementById('segDesc').textContent=s.desc;
+      /* chips */
+      document.getElementById('metaChips').innerHTML=
+        '<span class="meta-chip">Ciclo <strong>'+s.meta.ciclo+'</strong></span>'+
+        '<span class="meta-chip">Ticket <strong>'+s.meta.ticket+'</strong></span>'+
+        '<span class="meta-chip">Decisor <strong>'+s.meta.decisor+'</strong></span>';
+      /* kpis */
+      var kg=document.getElementById('kpiGrid'); kg.innerHTML='';
+      s.kpis.forEach(function(k){
+        var d=document.createElement('div'); d.className='kpi-card';
+        d.innerHTML='<div class="kpi-val">'+k.val+'<span>'+k.suf+'</span></div><div class="kpi-label">'+k.label+'</div>';
+        kg.appendChild(d);
+      });
+      /* radar + line */
+      drawRadar(s.radar);
+      document.getElementById('chartTitle').textContent=s.chart.title;
+      document.getElementById('chartSub').textContent=s.chart.sub;
+      animateLine(s);
+      /* timeline */
+      var tl=document.getElementById('timelineSteps'); tl.innerHTML='';
+      s.timeline.forEach(function(t,i){
+        var d=document.createElement('div'); d.className='tl-step';
+        d.innerHTML='<div class="tl-dot">'+(i+1)+'</div><div><div class="tl-week">'+t.week+'</div><div class="tl-desc">'+t.desc+'</div></div>';
+        tl.appendChild(d);
+      });
+      /* slider */
+      var sl=s.slider;
+      document.getElementById('sliderTitle').textContent='Simule seu retorno — '+s.title;
+      document.getElementById('sliderSub').textContent=sl.label+' — arraste para calcular';
+      document.getElementById('sliderMin').textContent='R$ '+sl.min.toLocaleString('pt-BR');
+      document.getElementById('sliderMax').textContent='R$ '+sl.max.toLocaleString('pt-BR');
+      var slider=document.getElementById('investSlider');
+      slider.min=sl.min; slider.max=sl.max;
+      var mid=Math.round((sl.min+sl.max)/2);
+      slider.value=mid;
+      updateSlider(sl,mid);
+      slider.oninput=function(){ hideDragHint(); updateSlider(sl,parseInt(this.value)); };
+    }
+
+    window.switchSeg=function(key){
+      currentSeg=key;
+      document.querySelectorAll('.seg-tab').forEach(function(t){ t.classList.toggle('active',t.getAttribute('data-seg')===key); });
+      sliderHintHidden=false;
+      var h=document.getElementById('dragHint'), p=document.getElementById('thumbPulse');
+      if(h) h.style.opacity='1';
+      if(p){ p.style.animation='thumbRing 1.8s ease-out infinite'; p.style.opacity=''; }
+      renderSeg(key);
+      setTimeout(function(){ runDemoAnimation(segs[key]); }, 400);
+    };
+
+    window.addEventListener('resize',function(){ var s=segs[currentSeg]; if(s){ drawRadar(s.radar); drawLine(s,1); } });
+
+    renderSeg('clinica');
+    setTimeout(function(){ runDemoAnimation(segs['clinica']); }, 1800);
+  })();
+  </script>
+
+  <!-- ─── CTA ─── -->
+  <section id="cta">
+    <div class="cta-inner reveal">
+      <div class="section-label" style="justify-content:center; margin-bottom:16px">Pronto para crescer?</div>
+      <h2 class="cta-h2">
+        Bora conversar?<br><em>Sem compromisso.</em>
+      </h2>
+      <p class="cta-p">
+        Manda uma mensagem e a gente te conta o que enxergamos de oportunidade no seu negócio. Sem enrolação, sem pitch de vendas forçado.
+      </p>
+      <div class="cta-actions">
+        <a href="https://wa.me/55" class="btn-primary" target="_blank">
+          Falar com a UP no WhatsApp
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1 13L13 1M13 1H5M13 1V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="mailto:contato@upagencia.com.br" class="nav-cta">Enviar e-mail</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo" style="text-decoration:none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="38" height="38" aria-label="UP Agência logo">
+<style>.ls0{fill:#EAEAEA;}.ls1{fill:#57999B;}</style>
+<path class="ls0" d="M18.5,935.7c-4.6-0.1-9-1.9-12.5-4.9c-3.9-3.1-6.1-7.8-6-12.8c0-2.4,0.5-4.7,1.2-7L53,775.4c1.7-4.7,5-8.7,9.4-11.1c4.1-2.4,8.8-3.7,13.6-3.7c5,0,9.9,1.3,14.2,3.7c4.5,2.4,7.9,6.4,9.7,11.1l55.6,134.7c0.5,1,0.8,2.2,0.8,3.3v3.3c0.3,5.2-1.9,10.2-5.7,13.6c-3.5,3.2-8.1,4.9-12.8,4.9c-3.4,0-6.7-1-9.7-2.7c-3.2-1.9-5.7-4.9-6.8-8.4L109.3,892c-0.2-1.6-1.7-2.7-3.3-2.5H50.6c-1.7-0.2-3.2,0.9-3.7,2.5l-11.5,32.6c-1.7,3.3-4.2,6.2-7.4,8.2C25.2,934.7,21.9,935.7,18.5,935.7z M65.5,857.4h24.3c1.5,0.1,3-0.6,3.9-1.8c1-1.4,1.2-3.2,0.6-4.7l-10.7-29.3c-1.7-4.4-3.7-6.6-6.2-6.6s-4.5,2.3-6.2,7l-10.3,29.3c-0.6,1.4-0.4,3,0.4,4.3C62.2,856.9,63.8,857.6,65.5,857.4z"/>
+<path class="ls0" d="M255.8,935.7c-31,0.4-59.9-16-75.4-42.8c-15.3-27.9-15.4-61.7-0.2-89.6c7.5-13,18.4-23.8,31.5-31.2c14-7.8,29.7-11.8,45.7-11.5c11.1-0.1,22.1,1.4,32.8,4.5c9.8,3.1,19,8,27,14.4c4.2,3.3,6.6,8.3,6.6,13.6c0.1,4.4-1.5,8.6-4.4,11.9c-3.2,3.6-7.7,5.6-12.5,5.5c-3.7-0.2-7.3-1.5-10.3-3.7c-5.8-3.8-12.1-6.9-18.6-9.4c-6.5-2.4-13.3-3.6-20.2-3.5c-14-0.4-27.5,5-37.3,15c-9.8,10.1-14.7,23.1-14.7,39.1c0,16.5,4.7,29.7,14,39.6c9.3,9.9,22.4,15.3,35.9,14.9c11.6,0.5,23.1-2.3,33.2-8c8.7-5.4,13-12.3,13-20.8c0-2.2-1-3.3-2.9-3.3h-27.7c-4.6,0.2-9.1-1.4-12.5-4.5c-3.2-3.1-4.9-7.5-4.7-11.9c-0.1-4.3,1.6-8.5,4.7-11.5c3.4-3.1,7.9-4.7,12.5-4.5h45.3c7.4,0,12.8,1.7,16.1,5.1c3.3,3.4,5,9.1,4.9,17.1c0,23.1-7.5,41.5-22.5,55.2C300.3,928.8,280.5,935.7,255.8,935.7z"/>
+<path class="ls0" d="M804.3,438.9c-9.3-19.3-21.2-37.1-35.5-53c-5.6-6.2-11.3-12.7-16.9-19.1l-3.6-4c-0.1-0.1-0.1-0.3,0-0.4L794.4,244c2.7-6.8,1.9-14.5-2.3-20.5c-4.1-6.1-10.9-9.7-18.3-9.7c-1.9,0-3.8,0.3-5.7,0.7l-167,43.7c-7.1,1.7-12.9,6.6-15.8,13.3c-3.2,7.8-1.7,16.8,4,23.1l25.1,28.2c0.1,0.1,0.1,0.4,0,0.5L461.7,459.3L274.5,625.7l-11.2,9.4c-17.3,11.3-26.6,13.2-42.7,16.3c-7.5,1.5-15.1,2.2-22.7,2.3c-20.3,0-40.1-6-57-17.3c-5.1-3.4-9.9-7.1-14.6-11l-1.2-0.9c-5.4-4.3-10.5-9.1-15.1-14.2c-7.6-8.4-14-17.9-19-28.1c-11.8-23.7-15.6-49.5-11.3-79c0.4-2.7,1.3-7.1,1.9-9.4c5.5-18.8,15.5-36,29.2-50.1c6-6.4,12.7-12.5,18.9-18.1c28.1-25,56.6-50.5,84.2-75l28.9-25.7c2-1.8,4-3.5,6.1-5.3c5.4-4.6,10.9-9.4,16-14.6c6.8-6.9,14-13.4,22-20.6l36-32.1l97.6-83.6c1.4-1.2,2.2-2.9,2.2-4.7V68c0-3.4-2.8-6.2-6.3-6.2c-1.6,0-3,0.6-4.2,1.6L321.3,148c-2.9,2.4-5.3,4.4-7.5,6.2l-74.9,66.9l-73.2,65.3l-42.6,38c-18.2,16.2-36.4,32.3-54.5,48.5c-2,1.8-4.1,3.7-6.5,6c-10.5,10-19.9,21.1-28.1,33c-15.8,23.2-26.4,49.7-31.1,77.4c-5.5,29.9-3.6,60.7,5.8,89.6c7.1,22.8,17.3,44.5,30.4,64.6c4,6,8.4,11.8,13.1,17.3c7.9,9.2,16.9,17.4,26.7,24.6c30.4,22.3,66.1,36.3,103.5,40.8c8.6,1,17.3,1.5,26,1.5c18.1,0.1,36.1-2.4,53.4-7.5c18.7-5.6,36.6-13.8,53-24.4l0.4-0.3c8.8-5.6,17.1-11.9,25-18.7c25-22.1,49.8-44.3,74.6-66.5l8.1-7.2c1.2,1.2,2.5,2.5,3.8,4l9.9,11c11.2,12.5,22.8,25.5,34.1,38.4c8.4,9.6,17.7,18.3,27.8,26c36.5,28.9,81.8,44.5,128.4,44.3c6.2,0,12.5-0.2,18.7-0.7c19.9-1.4,39.3-6.9,57.1-16c11.3-5.8,22-12.7,32-20.5c16.7-13.3,35.8-29.5,51.5-49.1c10.4-12.6,18.9-26.7,25-41.8c7.2-19.4,11.2-39.8,11.8-60.4C825.5,504,818.9,469.9,804.3,438.9z"/>
+<path class="ls1" d="M617.7,630.7c-19.8,0-39.1-5.9-55.6-16.7c-5.5-3.3-10.5-7.3-14.9-11.9l-5-5.4c-4.5-4.9-9.2-10-13.7-15c-7.7-8.7-15.6-17.5-22.8-25.8l161.3-145.4c1.2,1.3,2.3,2.6,3.5,3.9c10.8,11.9,21.8,24.3,32.5,36.9c24.4,29.4,31.5,62,21.6,99.7c-1.9,7.4-5.2,14.3-9.6,20.6c-4.6,6.7-9.8,12.9-15.6,18.5c-6.2,5.7-12.5,11.4-18.7,16.8l-2.5,2.2c-5.5,4.5-11.4,8.4-17.6,11.9c-5.1,3.1-10.6,5.3-16.4,6.7C635.5,629.7,626.6,630.7,617.7,630.7z"/>
+</svg>
+          <span>UP Agência</span>
+        </a>
+        <p>Somos uma agência pequena de propósito — assim a gente consegue cuidar de verdade de quem trabalha com a gente.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Serviços</div>
+        <div class="footer-links">
+          <a href="#servicos">Tráfego Pago</a>
+          <a href="#servicos">Social Media</a>
+          <a href="#servicos">Branding</a>
+          <a href="#servicos">Landing Pages</a>
+          <a href="#servicos">Motion Design</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Empresa</div>
+        <div class="footer-links">
+          <a href="#processo">Como funciona</a>
+          <a href="#cases">Cases</a>
+          <a href="#depoimentos">Clientes</a>
+          <a href="#cta">Contato</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contato</div>
+        <div class="footer-links">
+          <a href="https://wa.me/55" target="_blank">WhatsApp</a>
+          <a href="https://www.instagram.com/rafa1up/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61590314582144&locale=pt_BR" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="mailto:contato@upagencia.com.br">E-mail</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 UP Agência. Todos os direitos reservados.</span>
+      <span>Feito com carinho e estratégia por <a href="#hero">UP Agência</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // ─── NAV SCROLL
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ─── REVEAL ON SCROLL
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ─── COUNT UP
+    function animateCount(el) {
+      const target = parseInt(el.dataset.target);
+      const duration = 1800;
+      const start = performance.now();
+      const update = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(ease * target);
+        if(progress < 1) requestAnimationFrame(update);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(update);
+    }
+    const countObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting) {
+          e.target.querySelectorAll('.count-up').forEach(animateCount);
+          countObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('#hero, #numeros').forEach(s => countObs.observe(s));
+
+    // ─── PROCESS STEPS
+    const steps = document.querySelectorAll('.process-step');
+    const cardData = [
+      { num:'01', label:'Passo 01', title:'Diagnóstico Estratégico', desc:'Auditamos sua presença digital completa. Você sai daqui sabendo exatamente o que está freando seu crescimento — e o caminho mais rápido para mudar isso.' },
+      { num:'02', label:'Passo 02', title:'Posicionamento & Identidade', desc:'Definimos o DNA da sua marca. Como ela fala, como ela parece, qual território único ela ocupa na mente do cliente ideal.' },
+      { num:'03', label:'Passo 03', title:'Execução com Precisão', desc:'Conteúdo, tráfego pago e otimização contínua. Cada ação tem propósito. Cada real investido tem destino estratégico definido.' },
+      { num:'04', label:'Passo 04', title:'Escala & Crescimento', desc:'Com a base sólida, escalamos o que funciona. Mais volume, mais eficiência, mais receita — mantendo a identidade que construímos juntos.' },
+    ];
+    steps.forEach((step, i) => {
+      step.addEventListener('click', () => {
+        steps.forEach(s => s.classList.remove('active'));
+        step.classList.add('active');
+        const d = cardData[i];
+        document.getElementById('processCardNum').textContent = d.num;
+        document.getElementById('processCardLabel').textContent = d.label;
+        document.getElementById('processCardTitle').textContent = d.title;
+        document.getElementById('processCardDesc').textContent = d.desc;
+      });
+    });
+
+    // ─── SMOOTH SCROLL FOR NAV (offset-aware)
+    function smoothScrollTo(target) {
+      var navH = document.getElementById('navbar').getBoundingClientRect().height;
+      var top = target.getBoundingClientRect().top + window.scrollY - navH - 8;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        var href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        var tgt = document.querySelector(href);
+        if (tgt) { e.preventDefault(); smoothScrollTo(tgt); }
+      });
+    });
+  </script>
+</body>
+</html>
